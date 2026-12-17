@@ -1,0 +1,160 @@
+{
+  "version": "2",
+  "title": "Key Bindings",
+  "description": "Leader keys and bindings for tmux-style terminal multiplexers. Add an object to 'apps' for another tool (e.g. cmux). Optional 'color' per app (\"#RRGGBB\"); omitted colors cycle through a built-in palette.",
+  "apps": [
+    {
+      "id": "tmux",
+      "name": "tmux",
+      "leaderKey": "Ctrl+b",
+      "note": "Press leader, release, then the key.",
+      "bindings": [
+        {
+          "key": "c",
+          "description": "New window"
+        },
+        {
+          "key": "%",
+          "description": "Split left/right"
+        },
+        {
+          "key": "\"",
+          "description": "Split top/bottom"
+        },
+        {
+          "key": "n",
+          "description": "Next window"
+        },
+        {
+          "key": "p",
+          "description": "Previous window"
+        },
+        {
+          "key": "0-9",
+          "description": "Select window by number"
+        },
+        {
+          "key": "w",
+          "description": "Choose window"
+        },
+        {
+          "key": "s",
+          "description": "Choose session"
+        },
+        {
+          "key": "Arrows",
+          "description": "Move between panes"
+        },
+        {
+          "key": "o",
+          "description": "Next pane"
+        },
+        {
+          "key": ";",
+          "description": "Last pane"
+        },
+        {
+          "key": "z",
+          "description": "Zoom pane"
+        },
+        {
+          "key": "x",
+          "description": "Kill pane"
+        },
+        {
+          "key": "&",
+          "description": "Kill window"
+        },
+        {
+          "key": ",",
+          "description": "Rename window"
+        },
+        {
+          "key": "$",
+          "description": "Rename session"
+        },
+        {
+          "key": "d",
+          "description": "Detach"
+        },
+        {
+          "key": "[",
+          "description": "Copy mode"
+        },
+        {
+          "key": "]",
+          "description": "Paste buffer"
+        },
+        {
+          "key": "?",
+          "description": "List bindings"
+        }
+      ]
+    },
+    {
+      "id": "herdr",
+      "name": "herdr",
+      "leaderKey": "Ctrl+b",
+      "note": "Prefix set in ~/.config/herdr/config.toml [keys]. Defaults vary by version; prefix+? lists all.",
+      "bindings": [
+        {
+          "key": "c",
+          "description": "New tab"
+        },
+        {
+          "key": "n",
+          "description": "Next tab"
+        },
+        {
+          "key": "p",
+          "description": "Previous tab"
+        },
+        {
+          "key": "v",
+          "description": "Split pane"
+        },
+        {
+          "key": "h/j/k/l",
+          "description": "Focus pane L/D/U/R"
+        },
+        {
+          "key": "x",
+          "description": "Close pane"
+        },
+        {
+          "key": "z",
+          "description": "Zoom pane"
+        },
+        {
+          "key": "q",
+          "description": "Detach"
+        },
+        {
+          "key": "?",
+          "description": "List bindings"
+        }
+      ]
+    },
+    {
+      "id": "cmux",
+      "name": "cmux",
+      "leaderKey": "C-b",
+      "note": "Example entry \u2014 fill in cmux's real leader and bindings. Set \"direct\": true on a binding if it's pressed without the leader.",
+      "bindings": [
+        {
+          "key": "c",
+          "description": "(add) new pane/window"
+        },
+        {
+          "key": "x",
+          "description": "(add) close current pane",
+          "direct": true
+        },
+        {
+          "key": "?",
+          "description": "(add) list bindings"
+        }
+      ]
+    }
+  ]
+}

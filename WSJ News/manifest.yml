@@ -1,0 +1,17 @@
+application:
+  name: WSJ News
+  version: 1.0.1
+  description: Displays the latest news headlines from The Wall Street Journal, with short news snippets. If you enter the news snippet page, the news will scroll automatically.
+  author: Vobot
+  author_email: support@getvobot.com
+
+system_requirements:
+  minimum_version: 1.1.0
+  compatible_devices:
+    - MiniDock
+
+files:
+  include:
+    - __init__.py
+    - ui.py
+    - wsj_server.py
