@@ -29,9 +29,11 @@ DEFAULT_DATA = {"apps": [
 app_mgr = None
 scr = None
 data = None
-selected = 0  # index into apps on the list screen
-view = "list"  # "list" or "detail"
+path = []  # child indices from the root down to the node being shown
+selected = 0  # highlighted row on a menu screen
+view = "menu"  # "menu" (apps / categories) or "detail" (bindings)
 detail_top = 0  # first visible item on the detail screen
+remembered = {}  # tuple(path) -> last highlighted row, restored on re-entry
 edit_timer = None  # keeps the encoder in editing mode while the app is open
 
 CLOCKWISE_KEYS = tuple(
@@ -61,6 +63,46 @@ def app_color(i):
         except Exception:
             print("bad color:", c)
     return PALETTE[i % len(PALETTE)]
+
+
+def children(node):
+    # A node is a menu if it has "categories" (or "apps" for the root)
+    return node.get("categories") or node.get("apps")
+
+
+def node_at(p):
+    node = data
+    for i in p:
+        node = children(node)[i]
+    return node
+
+
+def path_color():
+    # Deepest explicit color on the path, else the app's palette color
+    if not path:
+        return 0x1F6FEB
+    color = app_color(path[0])
+    node = data
+    for i in path:
+        node = children(node)[i]
+        c = node.get("color")
+        if c:
+            try:
+                color = int(str(c).lstrip("#"), 16)
+            except Exception:
+                pass
+    return color
+
+
+def path_title():
+    if not path:
+        return data.get("title", "Key Bindings")
+    names = []
+    node = data
+    for i in path:
+        node = children(node)[i]
+        names.append(node.get("name", "?"))
+    return " > ".join(names[-2:])
 
 
 def load_data():
@@ -187,21 +229,35 @@ def scroll_marker(top, avail, start, count, total):
     bar.set_style_bg_color(lv.color_hex(0x8B949E), 0)
 
 
-def show_list():
+def row_hint(node, top_level):
+    # Right-hand text on a menu row: leader for apps, item count for groups
+    if top_level and node.get("leaderKey") and not node.get("categories"):
+        return node["leaderKey"]
+    kids = node.get("categories")
+    if kids:
+        return "%d >" % len(kids)
+    return str(len(node.get("bindings", [])))
+
+
+def show_menu():
     global view
-    view = "list"
+    view = "menu"
     if app_mgr:
-        app_mgr.enter_root_page()
+        if path:
+            app_mgr.leave_root_page()
+        else:
+            app_mgr.enter_root_page()
     new_screen()
     w, h = get_resolution()
-    top = header("Key Bindings")
-    apps = data["apps"]
+    color = path_color()
+    top = header(path_title(), color)
+    items = children(node_at(path))
     row_h = 38
     avail = h - top - 16  # leave room for the hint
     count = visible_count(avail - 6, row_h)
-    start = window_start(selected, count, len(apps))
-    for slot, i in enumerate(range(start, min(start + count, len(apps)))):
-        app = apps[i]
+    start = window_start(selected, count, len(items))
+    for slot, i in enumerate(range(start, min(start + count, len(items)))):
+        item = items[i]
         row = lv.obj(scr)
         row.set_size(w - 16, row_h - 4)
         row.set_pos(8, top + 6 + slot * row_h)
@@ -210,38 +266,53 @@ def show_list():
         row.set_style_pad_all(0, 0)
         row.remove_flag(lv.obj.FLAG.SCROLLABLE)
         active = i == selected
-        color = app_color(i)
-        row.set_style_bg_color(lv.color_hex(color if active else 0x22272E), 0)
+        c = app_color(i) if not path else color
+        row.set_style_bg_color(lv.color_hex(c if active else 0x22272E), 0)
         if not active:
             row.set_style_border_side(lv.BORDER_SIDE.LEFT, 0)
             row.set_style_border_width(5, 0)
-            row.set_style_border_color(lv.color_hex(color), 0)
+            row.set_style_border_color(lv.color_hex(c), 0)
         lbl = lv.label(row)
-        lbl.set_text(app.get("name", "?"))
+        lbl.set_width(w - 100)
+        lbl.set_long_mode(lv.label.LONG.DOT)
+        lbl.set_text(item.get("name", "?"))
         lbl.set_style_text_font(lv.font_ascii_18, 0)
         lbl.set_style_text_color(lv.color_hex(0xFFFFFF), 0)
         lbl.align(lv.ALIGN.LEFT_MID, 10, 0)
         lead = lv.label(row)
-        lead.set_text(app.get("leaderKey", ""))
+        lead.set_text(row_hint(item, not path))
         lead.set_style_text_font(lv.font_ascii_14, 0)
         lead.set_style_text_color(lv.color_hex(0xC9D1D9), 0)
         lead.align(lv.ALIGN.RIGHT_MID, -10, 0)
-    scroll_marker(top, avail, start, count, len(apps))
+    scroll_marker(top, avail, start, count, len(items))
     hint = lv.label(scr)
-    hint.set_text("Turn: select   Press: open   Button: exit")
+    hint.set_text("Turn: select   Press: open   Button: " + ("back" if path else "exit"))
     hint.set_style_text_font(lv.font_ascii_10, 0)
     hint.set_style_text_color(lv.color_hex(0x8B949E), 0)
     hint.align(lv.ALIGN.BOTTOM_MID, 0, -4)
 
 
-def detail_items(app):
-    # Everything on the detail screen, in scroll order
-    items = [("lead", None)]
-    for b in app.get("bindings", []):
+def detail_items(node):
+    # Everything on the detail screen, in scroll order. The leader banner
+    # shows only when this node itself sets leaderKey.
+    items = [("lead", None)] if node.get("leaderKey") else []
+    for b in node.get("bindings", []):
         items.append(("bind", b))
-    if app.get("note"):
-        items.append(("note", app["note"]))
+    if node.get("note"):
+        items.append(("note", node["note"]))
     return items
+
+
+def key_column(node):
+    # Width of the key column, sized to the longest key in this list
+    longest = max([len(b.get("key", "")) for b in node.get("bindings", [])] or [1])
+    return max(60, min(170, longest * 10 + 16))
+
+
+def detail_count(node):
+    _, h = get_resolution()
+    extra = 14 if node.get("leaderKey") else 0  # banner is taller than a row
+    return visible_count(h - 36 - 6 - extra, 24)
 
 
 def show_detail():
@@ -251,14 +322,14 @@ def show_detail():
         app_mgr.leave_root_page()
     new_screen()
     w, h = get_resolution()
-    app = data["apps"][selected]
-    color = app_color(selected)
-    top = header(app.get("name", "?"), color)
-    items = detail_items(app)
+    node = node_at(path)
+    color = path_color()
+    top = header(path_title(), color)
+    items = detail_items(node)
     row_h = 24
-    avail = h - top - 6
-    count = visible_count(avail - 14, row_h)  # banner is taller than a row
+    count = detail_count(node)
     start = max(0, min(detail_top, len(items) - count))
+    kx = key_column(node)
     y = top + 4
     for kind, val in items[start:start + count]:
         if kind == "lead":
@@ -277,24 +348,26 @@ def show_detail():
             lt.set_style_text_color(lv.color_hex(0x8B949E), 0)
             lt.align(lv.ALIGN.LEFT_MID, 8, 0)
             lk = lv.label(lead)
-            lk.set_text(app.get("leaderKey", "-"))
+            lk.set_text(node.get("leaderKey", "-"))
             lk.set_style_text_font(lv.font_ascii_bold_22, 0)
             lk.set_style_text_color(lv.color_hex(color), 0)
             lk.align(lv.ALIGN.RIGHT_MID, -8, 0)
             y += 38
         elif kind == "bind":
             k = lv.label(scr)
+            k.set_width(kx - 14)
+            k.set_long_mode(lv.label.LONG.DOT)
             k.set_text(val.get("key", ""))
             k.set_style_text_font(lv.font_ascii_bold_18, 0)
             k.set_style_text_color(lv.color_hex(color), 0)
             k.set_pos(10, y)
             d = lv.label(scr)
-            d.set_width(w - 124)
+            d.set_width(w - kx - 8)
             d.set_long_mode(lv.label.LONG.DOT)
             d.set_text(val.get("description", ""))
             d.set_style_text_font(lv.font_ascii_14, 0)
             d.set_style_text_color(lv.color_hex(0xE6EDF3), 0)
-            d.set_pos(116, y + 3)
+            d.set_pos(kx, y + 3)
             y += row_h
         else:
             n = lv.label(scr)
@@ -312,34 +385,54 @@ def show_detail():
 
 def scroll_detail(step):
     global detail_top
-    app = data["apps"][selected]
-    w, h = get_resolution()
-    count = visible_count(h - 36 - 6 - 14, 24)
-    last = max(0, len(detail_items(app)) - count)
+    node = node_at(path)
+    last = max(0, len(detail_items(node)) - detail_count(node))
     new_top = max(0, min(last, detail_top + step))
     if new_top != detail_top:
         detail_top = new_top
         show_detail()
 
 
-def on_key(e):
+def enter(i):
+    # Open child i of the current menu: a sub-menu or a bindings list
     global selected, detail_top
+    remembered[tuple(path)] = i
+    path.append(i)
+    if children(node_at(path)):
+        selected = remembered.get(tuple(path), 0)
+        show_menu()
+    else:
+        detail_top = 0
+        show_detail()
+
+
+def back():
+    # Go up one level, re-highlighting the row we came from
+    global selected
+    selected = path.pop()
+    show_menu()
+
+
+def on_key(e):
+    global selected
     key = e.get_key()
-    n = len(data["apps"])
-    if view == "list":
+    if view == "menu":
+        n = len(children(node_at(path)))
         if key in CLOCKWISE_KEYS:  # clockwise / down
             selected = (selected + 1) % n
-            show_list()
+            show_menu()
         elif key in COUNTER_CLOCKWISE_KEYS:  # counter-clockwise / up
             selected = (selected - 1) % n
-            show_list()
+            show_menu()
         elif key == lv.KEY.ENTER:
-            detail_top = 0
-            show_detail()
-        # ESC on the list falls through to the system (exit app)
+            enter(selected)
+        elif key == lv.KEY.ESC and path:  # back one level
+            back()
+            e.stop_processing()
+        # ESC on the top list falls through to the system (exit app)
     else:
-        if key == lv.KEY.ESC:  # button below the knob: back to the list
-            show_list()
+        if key == lv.KEY.ESC:  # button below the knob: back one level
+            back()
             e.stop_processing()
         elif key in CLOCKWISE_KEYS:  # clockwise / down
             scroll_detail(1)
@@ -369,8 +462,10 @@ async def on_start():
     data = load_data()
     if not data.get("apps"):
         data = DEFAULT_DATA
+    del path[:]
+    remembered.clear()
     selected = min(selected, len(data["apps"]) - 1)
-    show_list()
+    show_menu()
     start_edit_timer()
 
 

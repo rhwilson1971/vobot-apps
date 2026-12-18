@@ -1,8 +1,1041 @@
 {
-  "version": "2",
+  "version": "3",
   "title": "Key Bindings",
-  "description": "Leader keys and bindings for tmux-style terminal multiplexers. Add an object to 'apps' for another tool (e.g. cmux). Optional 'color' per app (\"#RRGGBB\"); omitted colors cycle through a built-in palette.",
+  "description": "Leader keys and bindings. Each app has either 'bindings' (a flat list) or 'categories' (a list of named groups, each with its own 'bindings' or nested 'categories', any depth). Optional 'leaderKey' on any node shows a LEADER banner on its bindings screen. Optional 'color' (\"#RRGGBB\"); omitted colors cycle through a built-in palette.",
   "apps": [
+    {
+      "id": "nvim",
+      "name": "Neovim",
+      "color": "#57A143",
+      "categories": [
+        {
+          "name": "Motions",
+          "categories": [
+            {
+              "name": "Basic",
+              "bindings": [
+                {
+                  "key": "h",
+                  "description": "Left"
+                },
+                {
+                  "key": "j",
+                  "description": "Down"
+                },
+                {
+                  "key": "k",
+                  "description": "Up"
+                },
+                {
+                  "key": "l",
+                  "description": "Right"
+                },
+                {
+                  "key": "gj / gk",
+                  "description": "Down/up display line"
+                },
+                {
+                  "key": "0",
+                  "description": "Line start"
+                },
+                {
+                  "key": "^",
+                  "description": "First non-blank"
+                },
+                {
+                  "key": "$",
+                  "description": "Line end"
+                },
+                {
+                  "key": "g_",
+                  "description": "Last non-blank"
+                },
+                {
+                  "key": "|",
+                  "description": "Column (5| = col 5)"
+                }
+              ],
+              "note": "Prefix a count: 5j moves down 5."
+            },
+            {
+              "name": "Words",
+              "bindings": [
+                {
+                  "key": "w",
+                  "description": "Next word start"
+                },
+                {
+                  "key": "b",
+                  "description": "Prev word start"
+                },
+                {
+                  "key": "e",
+                  "description": "Next word end"
+                },
+                {
+                  "key": "ge",
+                  "description": "Prev word end"
+                },
+                {
+                  "key": "W B E",
+                  "description": "Same, WORDs (spaces)"
+                },
+                {
+                  "key": "gE",
+                  "description": "Prev WORD end"
+                }
+              ]
+            },
+            {
+              "name": "Lines & file",
+              "bindings": [
+                {
+                  "key": "gg",
+                  "description": "First line"
+                },
+                {
+                  "key": "G",
+                  "description": "Last line"
+                },
+                {
+                  "key": "42G",
+                  "description": "Go to line 42"
+                },
+                {
+                  "key": ":42",
+                  "description": "Go to line 42"
+                },
+                {
+                  "key": "H M L",
+                  "description": "Top/middle/bottom screen"
+                },
+                {
+                  "key": "{ }",
+                  "description": "Prev/next paragraph"
+                },
+                {
+                  "key": "( )",
+                  "description": "Prev/next sentence"
+                },
+                {
+                  "key": "%",
+                  "description": "Matching bracket"
+                },
+                {
+                  "key": "[( ])",
+                  "description": "Unmatched ( or )"
+                }
+              ]
+            },
+            {
+              "name": "Find on line",
+              "bindings": [
+                {
+                  "key": "f{c}",
+                  "description": "To next char c"
+                },
+                {
+                  "key": "F{c}",
+                  "description": "To prev char c"
+                },
+                {
+                  "key": "t{c}",
+                  "description": "Till before next c"
+                },
+                {
+                  "key": "T{c}",
+                  "description": "Till after prev c"
+                },
+                {
+                  "key": ";",
+                  "description": "Repeat f/t"
+                },
+                {
+                  "key": ",",
+                  "description": "Repeat f/t reverse"
+                }
+              ]
+            },
+            {
+              "name": "Scrolling",
+              "bindings": [
+                {
+                  "key": "C-d / C-u",
+                  "description": "Half page down/up"
+                },
+                {
+                  "key": "C-f / C-b",
+                  "description": "Page down/up"
+                },
+                {
+                  "key": "C-e / C-y",
+                  "description": "Scroll line down/up"
+                },
+                {
+                  "key": "zz",
+                  "description": "Center cursor line"
+                },
+                {
+                  "key": "zt",
+                  "description": "Cursor line to top"
+                },
+                {
+                  "key": "zb",
+                  "description": "Cursor line to bottom"
+                }
+              ]
+            },
+            {
+              "name": "Marks & jumps",
+              "bindings": [
+                {
+                  "key": "ma",
+                  "description": "Set mark a"
+                },
+                {
+                  "key": "'a",
+                  "description": "Jump to mark a line"
+                },
+                {
+                  "key": "`a",
+                  "description": "Jump to mark a exact"
+                },
+                {
+                  "key": "mA",
+                  "description": "Global mark (file)"
+                },
+                {
+                  "key": "C-o / C-i",
+                  "description": "Jump back/forward"
+                },
+                {
+                  "key": "``",
+                  "description": "Back to last jump"
+                },
+                {
+                  "key": "g; g,",
+                  "description": "Older/newer change"
+                },
+                {
+                  "key": "`.",
+                  "description": "Last change"
+                },
+                {
+                  "key": ":marks",
+                  "description": "List marks"
+                },
+                {
+                  "key": ":jumps",
+                  "description": "List jumps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Editing",
+          "categories": [
+            {
+              "name": "Enter insert",
+              "bindings": [
+                {
+                  "key": "i / a",
+                  "description": "Before/after cursor"
+                },
+                {
+                  "key": "I / A",
+                  "description": "Line start/end"
+                },
+                {
+                  "key": "o / O",
+                  "description": "New line below/above"
+                },
+                {
+                  "key": "gi",
+                  "description": "Insert at last insert"
+                },
+                {
+                  "key": "s",
+                  "description": "Sub char"
+                },
+                {
+                  "key": "S / cc",
+                  "description": "Sub whole line"
+                },
+                {
+                  "key": "C",
+                  "description": "Change to line end"
+                },
+                {
+                  "key": "R",
+                  "description": "Replace mode"
+                }
+              ]
+            },
+            {
+              "name": "Insert-mode keys",
+              "bindings": [
+                {
+                  "key": "Esc / C-[",
+                  "description": "Back to normal"
+                },
+                {
+                  "key": "C-o",
+                  "description": "One normal cmd"
+                },
+                {
+                  "key": "C-w",
+                  "description": "Delete word back"
+                },
+                {
+                  "key": "C-u",
+                  "description": "Delete to line start"
+                },
+                {
+                  "key": "C-r{r}",
+                  "description": "Paste register r"
+                },
+                {
+                  "key": "C-n / C-p",
+                  "description": "Complete next/prev"
+                },
+                {
+                  "key": "C-t / C-d",
+                  "description": "Indent/dedent line"
+                },
+                {
+                  "key": "C-v{c}",
+                  "description": "Insert literal char"
+                },
+                {
+                  "key": "C-s",
+                  "description": "Signature help (LSP)"
+                }
+              ]
+            },
+            {
+              "name": "Operators",
+              "bindings": [
+                {
+                  "key": "d",
+                  "description": "Delete"
+                },
+                {
+                  "key": "c",
+                  "description": "Change"
+                },
+                {
+                  "key": "y",
+                  "description": "Yank (copy)"
+                },
+                {
+                  "key": "> / <",
+                  "description": "Indent/dedent"
+                },
+                {
+                  "key": "=",
+                  "description": "Auto-indent"
+                },
+                {
+                  "key": "gu / gU",
+                  "description": "Lowercase/uppercase"
+                },
+                {
+                  "key": "g~",
+                  "description": "Toggle case"
+                },
+                {
+                  "key": "gq",
+                  "description": "Format/wrap text"
+                },
+                {
+                  "key": "gc",
+                  "description": "Toggle comment"
+                },
+                {
+                  "key": "!",
+                  "description": "Filter via shell"
+                }
+              ],
+              "note": "Operator + motion: dw, c$, y2j. Double = line: dd, yy, >>, gcc."
+            },
+            {
+              "name": "Text objects",
+              "bindings": [
+                {
+                  "key": "iw / aw",
+                  "description": "Inner/a word"
+                },
+                {
+                  "key": "is / as",
+                  "description": "Sentence"
+                },
+                {
+                  "key": "ip / ap",
+                  "description": "Paragraph"
+                },
+                {
+                  "key": "i\" / a\"",
+                  "description": "Double quotes"
+                },
+                {
+                  "key": "i' / a'",
+                  "description": "Single quotes"
+                },
+                {
+                  "key": "i( / a(",
+                  "description": "Parens (also ib)"
+                },
+                {
+                  "key": "i{ / a{",
+                  "description": "Braces (also iB)"
+                },
+                {
+                  "key": "i[ / a[",
+                  "description": "Brackets"
+                },
+                {
+                  "key": "it / at",
+                  "description": "HTML/XML tag"
+                },
+                {
+                  "key": "i< / a<",
+                  "description": "Angle brackets"
+                }
+              ],
+              "note": "Use after an operator or in visual: ciw, da(, yi\"."
+            },
+            {
+              "name": "Change & undo",
+              "bindings": [
+                {
+                  "key": "x / X",
+                  "description": "Delete char fwd/back"
+                },
+                {
+                  "key": "r{c}",
+                  "description": "Replace one char"
+                },
+                {
+                  "key": "J",
+                  "description": "Join lines"
+                },
+                {
+                  "key": "gJ",
+                  "description": "Join, no spaces"
+                },
+                {
+                  "key": "~",
+                  "description": "Toggle case of char"
+                },
+                {
+                  "key": ".",
+                  "description": "Repeat last change"
+                },
+                {
+                  "key": "u",
+                  "description": "Undo"
+                },
+                {
+                  "key": "C-r",
+                  "description": "Redo"
+                },
+                {
+                  "key": "U",
+                  "description": "Undo line"
+                },
+                {
+                  "key": "C-a / C-x",
+                  "description": "Increment/decrement"
+                }
+              ]
+            },
+            {
+              "name": "Registers & paste",
+              "bindings": [
+                {
+                  "key": "p / P",
+                  "description": "Paste after/before"
+                },
+                {
+                  "key": "gp / gP",
+                  "description": "Paste, cursor after"
+                },
+                {
+                  "key": "\"ay",
+                  "description": "Yank into reg a"
+                },
+                {
+                  "key": "\"Ay",
+                  "description": "Append to reg a"
+                },
+                {
+                  "key": "\"+y / \"+p",
+                  "description": "System clipboard"
+                },
+                {
+                  "key": "\"0p",
+                  "description": "Last yank"
+                },
+                {
+                  "key": "\"_d",
+                  "description": "Delete, no register"
+                },
+                {
+                  "key": "\".",
+                  "description": "Last inserted text"
+                },
+                {
+                  "key": ":reg",
+                  "description": "List registers"
+                }
+              ]
+            },
+            {
+              "name": "Macros",
+              "bindings": [
+                {
+                  "key": "qa",
+                  "description": "Record into a"
+                },
+                {
+                  "key": "q",
+                  "description": "Stop recording"
+                },
+                {
+                  "key": "@a",
+                  "description": "Play macro a"
+                },
+                {
+                  "key": "@@",
+                  "description": "Repeat last macro"
+                },
+                {
+                  "key": "5@a",
+                  "description": "Play 5 times"
+                },
+                {
+                  "key": "Q",
+                  "description": "Repeat last recorded"
+                },
+                {
+                  "key": ":norm @a",
+                  "description": "Run on lines (visual)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Visual mode",
+          "bindings": [
+            {
+              "key": "v",
+              "description": "Charwise"
+            },
+            {
+              "key": "V",
+              "description": "Linewise"
+            },
+            {
+              "key": "C-v",
+              "description": "Blockwise"
+            },
+            {
+              "key": "gv",
+              "description": "Reselect last"
+            },
+            {
+              "key": "o",
+              "description": "Other end"
+            },
+            {
+              "key": "I / A",
+              "description": "Block insert/append"
+            },
+            {
+              "key": "> / <",
+              "description": "Indent/dedent"
+            },
+            {
+              "key": "~ u U",
+              "description": "Toggle/lower/upper"
+            },
+            {
+              "key": "J",
+              "description": "Join lines"
+            },
+            {
+              "key": "gc",
+              "description": "Toggle comment"
+            },
+            {
+              "key": "ip, i( ...",
+              "description": "Select text object"
+            }
+          ]
+        },
+        {
+          "name": "Search & replace",
+          "categories": [
+            {
+              "name": "Search",
+              "bindings": [
+                {
+                  "key": "/pat",
+                  "description": "Search forward"
+                },
+                {
+                  "key": "?pat",
+                  "description": "Search backward"
+                },
+                {
+                  "key": "n / N",
+                  "description": "Next/prev match"
+                },
+                {
+                  "key": "* / #",
+                  "description": "Word under cursor"
+                },
+                {
+                  "key": "gn",
+                  "description": "Select next match"
+                },
+                {
+                  "key": "cgn",
+                  "description": "Change next (then .)"
+                },
+                {
+                  "key": ":noh",
+                  "description": "Clear highlight"
+                },
+                {
+                  "key": "C-l",
+                  "description": "Redraw + clear hl"
+                },
+                {
+                  "key": "\\c",
+                  "description": "Ignore case in pat"
+                }
+              ]
+            },
+            {
+              "name": "Substitute",
+              "bindings": [
+                {
+                  "key": ":s/a/b/",
+                  "description": "First on line"
+                },
+                {
+                  "key": ":s/a/b/g",
+                  "description": "All on line"
+                },
+                {
+                  "key": ":%s/a/b/g",
+                  "description": "Whole file"
+                },
+                {
+                  "key": ":%s/a/b/gc",
+                  "description": "Whole file, confirm"
+                },
+                {
+                  "key": ":'<,'>s",
+                  "description": "In selection"
+                },
+                {
+                  "key": "&",
+                  "description": "Repeat last :s"
+                },
+                {
+                  "key": ":g/pat/d",
+                  "description": "Delete matching lines"
+                },
+                {
+                  "key": ":v/pat/d",
+                  "description": "Delete non-matching"
+                }
+              ],
+              "note": "Flags: g all, c confirm, i/I case. \\0 or & = match."
+            }
+          ]
+        },
+        {
+          "name": "Files & layout",
+          "categories": [
+            {
+              "name": "Files & quit",
+              "bindings": [
+                {
+                  "key": ":w",
+                  "description": "Save"
+                },
+                {
+                  "key": ":wa",
+                  "description": "Save all"
+                },
+                {
+                  "key": ":q",
+                  "description": "Quit"
+                },
+                {
+                  "key": ":q!",
+                  "description": "Quit, discard"
+                },
+                {
+                  "key": ":wq / :x",
+                  "description": "Save and quit"
+                },
+                {
+                  "key": "ZZ / ZQ",
+                  "description": "Save-quit / discard"
+                },
+                {
+                  "key": ":qa",
+                  "description": "Quit all"
+                },
+                {
+                  "key": ":e file",
+                  "description": "Open file"
+                },
+                {
+                  "key": ":e!",
+                  "description": "Reload, discard"
+                },
+                {
+                  "key": ":sav f",
+                  "description": "Save as"
+                }
+              ]
+            },
+            {
+              "name": "Buffers",
+              "bindings": [
+                {
+                  "key": ":ls",
+                  "description": "List buffers"
+                },
+                {
+                  "key": ":b {n}",
+                  "description": "Go to buffer n"
+                },
+                {
+                  "key": ":b name",
+                  "description": "Go to by name"
+                },
+                {
+                  "key": ":bn / :bp",
+                  "description": "Next/prev buffer"
+                },
+                {
+                  "key": "]b / [b",
+                  "description": "Next/prev buffer"
+                },
+                {
+                  "key": ":bd",
+                  "description": "Delete buffer"
+                },
+                {
+                  "key": "C-^",
+                  "description": "Alternate buffer"
+                }
+              ]
+            },
+            {
+              "name": "Windows",
+              "bindings": [
+                {
+                  "key": "C-w s",
+                  "description": "Split horizontal"
+                },
+                {
+                  "key": "C-w v",
+                  "description": "Split vertical"
+                },
+                {
+                  "key": "C-w hjkl",
+                  "description": "Move to window"
+                },
+                {
+                  "key": "C-w w",
+                  "description": "Next window"
+                },
+                {
+                  "key": "C-w q",
+                  "description": "Close window"
+                },
+                {
+                  "key": "C-w o",
+                  "description": "Close others"
+                },
+                {
+                  "key": "C-w =",
+                  "description": "Equal sizes"
+                },
+                {
+                  "key": "C-w _ / |",
+                  "description": "Max height/width"
+                },
+                {
+                  "key": "C-w + / -",
+                  "description": "Taller/shorter"
+                },
+                {
+                  "key": "C-w < / >",
+                  "description": "Narrower/wider"
+                },
+                {
+                  "key": "C-w HJKL",
+                  "description": "Move window"
+                },
+                {
+                  "key": "C-w T",
+                  "description": "Window to tab"
+                }
+              ]
+            },
+            {
+              "name": "Tabs",
+              "bindings": [
+                {
+                  "key": ":tabnew",
+                  "description": "New tab"
+                },
+                {
+                  "key": "gt / gT",
+                  "description": "Next/prev tab"
+                },
+                {
+                  "key": "3gt",
+                  "description": "Go to tab 3"
+                },
+                {
+                  "key": ":tabclose",
+                  "description": "Close tab"
+                },
+                {
+                  "key": ":tabonly",
+                  "description": "Close other tabs"
+                },
+                {
+                  "key": ":tabm n",
+                  "description": "Move tab"
+                }
+              ]
+            },
+            {
+              "name": "Folds",
+              "bindings": [
+                {
+                  "key": "za",
+                  "description": "Toggle fold"
+                },
+                {
+                  "key": "zo / zc",
+                  "description": "Open/close fold"
+                },
+                {
+                  "key": "zO / zC",
+                  "description": "Open/close recursive"
+                },
+                {
+                  "key": "zR / zM",
+                  "description": "Open/close all"
+                },
+                {
+                  "key": "zj / zk",
+                  "description": "Next/prev fold"
+                },
+                {
+                  "key": "zf{m}",
+                  "description": "Create fold"
+                },
+                {
+                  "key": "zd",
+                  "description": "Delete fold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "LSP & diagnostics",
+          "categories": [
+            {
+              "name": "LSP",
+              "bindings": [
+                {
+                  "key": "K",
+                  "description": "Hover docs"
+                },
+                {
+                  "key": "C-]",
+                  "description": "Go to definition"
+                },
+                {
+                  "key": "gd",
+                  "description": "Go to local decl"
+                },
+                {
+                  "key": "grn",
+                  "description": "Rename symbol"
+                },
+                {
+                  "key": "gra",
+                  "description": "Code action"
+                },
+                {
+                  "key": "grr",
+                  "description": "References"
+                },
+                {
+                  "key": "gri",
+                  "description": "Implementation"
+                },
+                {
+                  "key": "grt",
+                  "description": "Type definition"
+                },
+                {
+                  "key": "gO",
+                  "description": "Document symbols"
+                },
+                {
+                  "key": "C-s",
+                  "description": "Signature help (ins)"
+                }
+              ],
+              "note": "Neovim 0.11+ defaults."
+            },
+            {
+              "name": "Diagnostics",
+              "bindings": [
+                {
+                  "key": "]d / [d",
+                  "description": "Next/prev diagnostic"
+                },
+                {
+                  "key": "]D / [D",
+                  "description": "Last/first diagnostic"
+                },
+                {
+                  "key": "C-w d",
+                  "description": "Show diagnostic float"
+                }
+              ]
+            },
+            {
+              "name": "Quickfix",
+              "bindings": [
+                {
+                  "key": ":copen",
+                  "description": "Open quickfix"
+                },
+                {
+                  "key": ":cclose",
+                  "description": "Close quickfix"
+                },
+                {
+                  "key": "]q / [q",
+                  "description": "Next/prev item"
+                },
+                {
+                  "key": ":cn / :cp",
+                  "description": "Next/prev item"
+                },
+                {
+                  "key": ":cdo cmd",
+                  "description": "Run on each item"
+                },
+                {
+                  "key": ":lopen",
+                  "description": "Open location list"
+                },
+                {
+                  "key": "]l / [l",
+                  "description": "Next/prev loc item"
+                },
+                {
+                  "key": ":vimgrep",
+                  "description": "Search into quickfix"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Command line",
+          "bindings": [
+            {
+              "key": ":h topic",
+              "description": "Help"
+            },
+            {
+              "key": "q:",
+              "description": "Command history win"
+            },
+            {
+              "key": "@:",
+              "description": "Repeat last command"
+            },
+            {
+              "key": "C-r C-w",
+              "description": "Insert word (cmdline)"
+            },
+            {
+              "key": ":!cmd",
+              "description": "Run shell command"
+            },
+            {
+              "key": ":r !cmd",
+              "description": "Insert cmd output"
+            },
+            {
+              "key": ":r file",
+              "description": "Insert file"
+            },
+            {
+              "key": "gx",
+              "description": "Open URL/path"
+            },
+            {
+              "key": "gf",
+              "description": "Open file under cursor"
+            },
+            {
+              "key": "ga",
+              "description": "Show char code"
+            },
+            {
+              "key": "g C-g",
+              "description": "Word/char count"
+            },
+            {
+              "key": ":checkhealth",
+              "description": "Health check"
+            }
+          ]
+        },
+        {
+          "name": "My leader maps",
+          "bindings": [
+            {
+              "key": "ff",
+              "description": "(add) find files"
+            },
+            {
+              "key": "fg",
+              "description": "(add) live grep"
+            },
+            {
+              "key": "e",
+              "description": "(add) file explorer"
+            }
+          ],
+          "note": "Placeholder - replace with your own <leader> mappings.",
+          "leaderKey": "Space"
+        }
+      ]
+    },
     {
       "id": "tmux",
       "name": "tmux",
