@@ -1037,6 +1037,307 @@
       ]
     },
     {
+      "id": "ghostty",
+      "name": "Ghostty",
+      "color": "#3B5BDB",
+      "categories": [
+        {
+          "name": "Tabs",
+          "bindings": [
+            {
+              "key": "Cmd+t",
+              "description": "New tab"
+            },
+            {
+              "key": "Cmd+Opt+w",
+              "description": "Close tab"
+            },
+            {
+              "key": "Cmd+Shift+[",
+              "description": "Previous tab"
+            },
+            {
+              "key": "Cmd+Shift+]",
+              "description": "Next tab"
+            },
+            {
+              "key": "Ctrl+Tab",
+              "description": "Next tab"
+            },
+            {
+              "key": "Ctrl+Shift+Tab",
+              "description": "Previous tab"
+            },
+            {
+              "key": "Cmd+1..8",
+              "description": "Go to tab 1-8"
+            },
+            {
+              "key": "Cmd+9",
+              "description": "Last tab"
+            }
+          ]
+        },
+        {
+          "name": "Splits",
+          "bindings": [
+            {
+              "key": "Cmd+d",
+              "description": "Split right"
+            },
+            {
+              "key": "Cmd+Shift+d",
+              "description": "Split down"
+            },
+            {
+              "key": "Cmd+[ / ]",
+              "description": "Prev / next split"
+            },
+            {
+              "key": "Cmd+Opt+Arrow",
+              "description": "Focus split U/D/L/R"
+            },
+            {
+              "key": "Cmd+Ctrl+Arrow",
+              "description": "Resize split"
+            },
+            {
+              "key": "Cmd+Ctrl+=",
+              "description": "Equalize splits"
+            },
+            {
+              "key": "Cmd+Shift+Enter",
+              "description": "Toggle split zoom"
+            },
+            {
+              "key": "Cmd+w",
+              "description": "Close split/tab"
+            }
+          ]
+        },
+        {
+          "name": "Windows",
+          "bindings": [
+            {
+              "key": "Cmd+n",
+              "description": "New window"
+            },
+            {
+              "key": "Cmd+w",
+              "description": "Close split/tab"
+            },
+            {
+              "key": "Cmd+Shift+w",
+              "description": "Close window"
+            },
+            {
+              "key": "Cmd+Opt+Shift+w",
+              "description": "Close all windows"
+            },
+            {
+              "key": "Cmd+Enter",
+              "description": "Toggle fullscreen"
+            },
+            {
+              "key": "Cmd+Ctrl+f",
+              "description": "Toggle fullscreen"
+            },
+            {
+              "key": "Cmd+z",
+              "description": "Undo"
+            },
+            {
+              "key": "Cmd+Shift+t",
+              "description": "Undo (reopen)"
+            },
+            {
+              "key": "Cmd+Shift+z",
+              "description": "Redo"
+            }
+          ]
+        },
+        {
+          "name": "Copy & select",
+          "bindings": [
+            {
+              "key": "Cmd+c",
+              "description": "Copy to clipboard"
+            },
+            {
+              "key": "Cmd+v",
+              "description": "Paste clipboard"
+            },
+            {
+              "key": "Cmd+Shift+v",
+              "description": "Paste selection"
+            },
+            {
+              "key": "Cmd+a",
+              "description": "Select all"
+            },
+            {
+              "key": "Shift+Arrows",
+              "description": "Adjust selection"
+            },
+            {
+              "key": "Shift+PgUp/PgDn",
+              "description": "Select page up/down"
+            },
+            {
+              "key": "Shift+Home/End",
+              "description": "Select to top/end"
+            }
+          ],
+          "note": "Copy/Paste media keys also copy and paste."
+        },
+        {
+          "name": "Search",
+          "bindings": [
+            {
+              "key": "Cmd+f",
+              "description": "Start search"
+            },
+            {
+              "key": "Cmd+e",
+              "description": "Search selection"
+            },
+            {
+              "key": "Cmd+g",
+              "description": "Next match"
+            },
+            {
+              "key": "Cmd+Shift+g",
+              "description": "Previous match"
+            },
+            {
+              "key": "Esc",
+              "description": "End search"
+            },
+            {
+              "key": "Cmd+Shift+f",
+              "description": "End search"
+            }
+          ]
+        },
+        {
+          "name": "Scroll & prompt",
+          "bindings": [
+            {
+              "key": "Cmd+Home",
+              "description": "Scroll to top"
+            },
+            {
+              "key": "Cmd+End",
+              "description": "Scroll to bottom"
+            },
+            {
+              "key": "Cmd+PgUp",
+              "description": "Scroll page up"
+            },
+            {
+              "key": "Cmd+PgDn",
+              "description": "Scroll page down"
+            },
+            {
+              "key": "Cmd+j",
+              "description": "Scroll to selection"
+            },
+            {
+              "key": "Cmd+Up / Down",
+              "description": "Prev / next prompt"
+            },
+            {
+              "key": "Cmd+Shift+Up/Dn",
+              "description": "Prev / next prompt"
+            }
+          ]
+        },
+        {
+          "name": "Font & screen",
+          "bindings": [
+            {
+              "key": "Cmd+= / Cmd++",
+              "description": "Increase font size"
+            },
+            {
+              "key": "Cmd+-",
+              "description": "Decrease font size"
+            },
+            {
+              "key": "Cmd+0",
+              "description": "Reset font size"
+            },
+            {
+              "key": "Cmd+k",
+              "description": "Clear screen"
+            },
+            {
+              "key": "Cmd+Shift+j",
+              "description": "Paste screen file"
+            },
+            {
+              "key": "Cmd+Opt+Shift+j",
+              "description": "Open screen file"
+            },
+            {
+              "key": "Cmd+Ctrl+Shift+j",
+              "description": "Copy screen path"
+            }
+          ]
+        },
+        {
+          "name": "Line editing",
+          "bindings": [
+            {
+              "key": "Cmd+Left",
+              "description": "Start of line (^A)"
+            },
+            {
+              "key": "Cmd+Right",
+              "description": "End of line (^E)"
+            },
+            {
+              "key": "Cmd+Backspace",
+              "description": "Delete to start (^U)"
+            },
+            {
+              "key": "Opt+Left",
+              "description": "Back one word"
+            },
+            {
+              "key": "Opt+Right",
+              "description": "Forward one word"
+            }
+          ]
+        },
+        {
+          "name": "App & config",
+          "bindings": [
+            {
+              "key": "Cmd+Shift+p",
+              "description": "Command palette"
+            },
+            {
+              "key": "Cmd+,",
+              "description": "Open config"
+            },
+            {
+              "key": "Cmd+Shift+,",
+              "description": "Reload config"
+            },
+            {
+              "key": "Cmd+Opt+i",
+              "description": "Toggle inspector"
+            },
+            {
+              "key": "Cmd+q",
+              "description": "Quit Ghostty"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "tmux",
       "name": "tmux",
       "leaderKey": "Ctrl+b",
